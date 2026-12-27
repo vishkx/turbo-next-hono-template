@@ -1,0 +1,60 @@
+# Publishing a GitHub release, such as v1.1.0, publishes that version to npm.
+# The version in cli/package.json is a placeholder: the release tag replaces it.
+name: publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'vishkx/turbo-next-hono-template' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Create a project from this release
+        run: |
+          npm version "$TAG" --no-git-tag-version --allow-same-version --prefix cli
+          node cli/cli.js "$RUNNER_TEMP/my-app"
+
+      - name: Check the new project
+        working-directory: ${{ runner.temp }}/my-app
+        run: |
+          bun install --frozen-lockfile
+          bun run lint
+          bun run typecheck
+          bun run test
+          bun run build
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Signs in to npm without a token
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Publish to npm
+        working-directory: cli
+        run: |
+          npm version "$TAG" --no-git-tag-version --allow-same-version
+          npm publish

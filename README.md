@@ -1,197 +1,134 @@
-# 🚀 turbo_next_hono_starter
+# Turborepo + Next.js + Hono template
 
-A modern, full-stack monorepo starter template powered by **Turborepo**, **Next.js**, **Hono**, **Bun**, and **ShadCN UI**.
+[![build](https://github.com/vishkx/turbo-next-hono-template/actions/workflows/build.yml/badge.svg)](https://github.com/vishkx/turbo-next-hono-template/actions/workflows/build.yml)
+[![npm](https://img.shields.io/npm/v/create-turbo-next-hono-template)](https://www.npmjs.com/package/create-turbo-next-hono-template)
+[![License: MIT](https://img.shields.io/github/license/vishkx/turbo-next-hono-template)](LICENSE)
 
-![Turborepo](https://img.shields.io/badge/Turborepo-EF4444?style=for-the-badge&logo=turborepo&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
-![Hono](https://img.shields.io/badge/Hono-E36002?style=for-the-badge&logo=hono&logoColor=white)
-![Bun](https://img.shields.io/badge/Bun-000000?style=for-the-badge&logo=bun&logoColor=white)
-![ShadCN](https://img.shields.io/badge/ShadCN_UI-000000?style=for-the-badge&logo=shadcnui&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+A monorepo starter with a Next.js web app, a Hono API and shared components. The web app knows the type of every API route, so a mistake shows in your editor before you run anything.
 
-## 📸 Preview
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/start-page-dark.png" />
+  <img src=".github/assets/start-page-light.png" alt="The start page: a live request from the web app to the API, with the logo and version of each tool below it" />
+</picture>
 
 <p align="center">
-  <img src=".github/assets/screenshot.png" alt="Turbo Next Hono Starter Preview" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lighthouse-dark.png" />
+    <img src=".github/assets/lighthouse-light.png" width="480" alt="Lighthouse scores: performance 100, accessibility 100, best practices 100 and SEO 100" />
+  </picture>
+  <br />
+  Lighthouse scores for the start page on desktop, measured locally in December 2026. On mobile, performance is 99 and the rest are 100.
 </p>
 
----
+## What's included
 
-## ✨ Features
+| Part              | Tools                                                                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Web app           | [Next.js 16](https://nextjs.org) with [React Compiler](https://react.dev/learn/react-compiler), [React 19](https://react.dev) and [TanStack Query](https://tanstack.com/query) |
+| API               | [Hono](https://hono.dev) on [Bun](https://bun.com)                                                                                                                             |
+| Shared components | [Tailwind CSS 4](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com), with light and dark themes                                                                   |
+| Monorepo          | [Turborepo](https://turborepo.com) and Bun workspaces                                                                                                                          |
+| Checks            | [TypeScript](https://www.typescriptlang.org), Bun's test runner, ESLint and Prettier                                                                                           |
 
-- ⚡ **Turborepo** - High-performance monorepo build system with caching
-- 🌐 **Next.js 16** - React framework for production with App Router
-- 🔥 **Hono** - Ultrafast, lightweight web framework for the API
-- 🍞 **Bun** - All-in-one JavaScript runtime & package manager
-- 🎨 **ShadCN UI** - Beautiful, accessible React components
-- 📦 **Shared Packages** - Reusable UI components and configs
-- 🔒 **TypeScript** - Full type safety across the entire stack
-- 🎯 **ESLint + Prettier** - Code quality and formatting
+## Get started
 
----
-
-## 📁 Project Structure
-
-```
-turbo_next_hono_starter/
-├── apps/
-│   ├── web/              # Next.js frontend (port 3001)
-│   └── api/              # Hono API backend (port 3000)
-├── packages/
-│   ├── ui/               # Shared React component library
-│   ├── eslint-config/    # Shared ESLint configurations
-│   └── typescript-config/# Shared TypeScript configurations
-├── package.json
-├── turbo.json
-└── README.md
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- [Bun](https://bun.sh/) (v1.0+)
-- [Node.js](https://nodejs.org/) (v18+)
-
-### Installation
+You need [Bun](https://bun.com/docs/installation) 1.4 or newer and [Node.js](https://nodejs.org) 22 or newer. Bun runs the API and installs the packages. Next.js runs on Node.js.
 
 ```bash
-# Clone the repository
-git clone https://github.com/vishkx/turbo_next_hono_starter.git
-cd turbo_next_hono_starter
-
-# Install dependencies
+bun create turbo-next-hono-template my-app
+cd my-app
 bun install
+bun run dev
 ```
 
-### Development
+The web app opens at http://localhost:3001 and the API runs at http://localhost:3000. Start by editing `apps/web/src/app/page.tsx`.
+
+If you use npm, run `npm create turbo-next-hono-template my-app` instead of the first command.
+
+## Scripts
+
+Run these from the project's root folder. Turborepo runs each one in every app and package, and skips work that hasn't changed.
+
+| Command             | What it does                            |
+| ------------------- | --------------------------------------- |
+| `bun run dev`       | Starts the web app and the API together |
+| `bun run build`     | Builds both apps                        |
+| `bun run start`     | Serves the built apps                   |
+| `bun run test`      | Runs the API and page tests             |
+| `bun run lint`      | Checks the code with ESLint             |
+| `bun run typecheck` | Checks the types                        |
+| `bun run format`    | Formats the code with Prettier          |
+
+To run a script for one app, add its name: `bun run dev --filter=web`.
+
+## Project structure
+
+```text
+apps/
+  api/                 Hono API, on port 3000
+    src/index.ts       Routes
+    test/              API tests
+  web/                 Next.js app, on port 3001
+    src/app/           One folder per page
+    src/components/    Providers, theme button and start page parts
+    src/lib/api.ts     Typed API client
+    test/              Page tests
+packages/
+  ui/                  Shared components and theme
+    src/components/    shadcn/ui components, yours to edit
+    src/styles/        Tailwind and theme colors
+  eslint-config/       Shared ESLint rules
+  typescript-config/   Shared TypeScript settings
+turbo.json             Tasks that Turborepo runs
+```
+
+## Common tasks
+
+**Add an API route.** Add it to the chain in `apps/api/src/index.ts`:
+
+```ts
+  .get("/hello/:name", (c) => c.json({ message: `Hello ${c.req.param("name")}` }))
+```
+
+Then call it from the web app. Your editor completes the route, its input and its answer:
+
+```ts
+import { api } from "@/lib/api";
+
+const response = await api.hello[":name"].$get({ param: { name: "Ada" } });
+const { message } = await response.json();
+```
+
+**Add shadcn/ui components.** They live in `packages/ui`, where every app can use them. Add one by name, or use `--all` for the whole set:
 
 ```bash
-# Run all apps in development mode
-bun dev
-
-# Or run specific apps
-bun dev --filter=web   # Frontend only
-bun dev --filter=api   # API only
+bunx shadcn@latest add dialog -c packages/ui
 ```
 
-| App | URL |
-|-----|-----|
-| 🌐 Web (Next.js) | http://localhost:3001 |
-| 🔥 API (Hono) | http://localhost:3000 |
-
-### Build
-
-```bash
-# Build all apps and packages
-bun run build
-
-# Build specific app
-bun run build --filter=web
+```tsx
+import { Dialog } from "@repo/ui/components/dialog";
 ```
 
----
+**Add a package.** Install it in the app that needs it: `bun add zod --cwd apps/api`.
 
-## 🛠️ Tech Stack
+**Change the theme.** Pick one at [ui.shadcn.com/themes](https://ui.shadcn.com/themes) and paste its variables into `packages/ui/src/styles/globals.css`. Light and dark switching uses [next-themes](https://github.com/pacocoursey/next-themes).
 
-| Layer | Technology | Description |
-|-------|------------|-------------|
-| **Monorepo** | Turborepo | Build orchestration & caching |
-| **Frontend** | Next.js 16 | React framework with App Router |
-| **Backend** | Hono | Ultrafast web framework |
-| **Runtime** | Bun | JavaScript runtime & bundler |
-| **UI** | ShadCN UI | Accessible component library |
-| **Styling** | Tailwind CSS | Utility-first CSS framework |
-| **Language** | TypeScript | Type-safe JavaScript |
+## Put it online
 
----
+The two apps can run on different hosts. Each one has a `.env.example` file that lists its settings.
 
-## 📦 Apps & Packages
+| Setting               | App   | What to enter                                                |
+| --------------------- | ----- | ------------------------------------------------------------ |
+| `NEXT_PUBLIC_API_URL` | `web` | The address of your API. Set it before you build.            |
+| `CORS_ORIGIN`         | `api` | The address of your web app, so browsers let it read the API |
+| `PORT`                | `api` | The port to listen on. Most hosts set this one for you.      |
 
-### Apps
+For the web app, import your project at [vercel.com/new](https://vercel.com/new) and choose `apps/web` as the root directory. The API runs anywhere that Bun does: build it with `bun run build --filter=api`, then start it with `bun apps/api/dist/index.js`.
 
-- **`apps/web`** - Next.js frontend application
-  - ShadCN UI components
-  - Tailwind CSS styling
-  - App Router with layouts
+## Credits
 
-- **`apps/api`** - Hono backend API
-  - RESTful API endpoints
-  - CORS configured
-  - Hot reload with Bun
+Logos on the start page come from [Devicon](https://devicon.dev) and [Simple Icons](https://simpleicons.org), and belong to their owners.
 
-### Packages
+## License
 
-- **`@repo/ui`** - Shared React component library
-- **`@repo/eslint-config`** - ESLint configurations
-- **`@repo/typescript-config`** - TypeScript configurations
-
----
-
-## 🔧 Configuration
-
-### Environment Variables
-
-Create `.env.local` files in respective apps:
-
-```bash
-# apps/web/.env.local
-NEXT_PUBLIC_API_URL=http://localhost:3000
-
-# apps/api/.env.local
-PORT=3000
-```
-
-### Ports
-
-| App | Default Port |
-|-----|--------------|
-| Web | 3001 |
-| API | 3000 |
-
----
-
-## 📝 Scripts
-
-| Command | Description |
-|---------|-------------|
-| `bun dev` | Start all apps in development mode |
-| `bun run build` | Build all apps and packages |
-| `bun run lint` | Lint all apps and packages |
-| `bun run format` | Format code with Prettier |
-| `bun run check-types` | Type-check all packages |
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🔗 Useful Links
-
-- [Turborepo Documentation](https://turborepo.com/docs)
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Hono Documentation](https://hono.dev/)
-- [Bun Documentation](https://bun.sh/docs)
-- [ShadCN UI Documentation](https://ui.shadcn.com/)
-
----
-
-<p align="center">
-  Made with ❤️ using Turborepo + Next.js + Hono + Bun + ShadCN
-</p>
+[MIT](LICENSE)
