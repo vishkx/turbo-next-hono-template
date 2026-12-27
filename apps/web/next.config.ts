@@ -1,51 +1,29 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Next.js turns the first two on by default in new projects.
+  // https://nextjs.org/docs/app/getting-started/caching
+  cacheComponents: true,
+  partialPrefetching: true,
   reactCompiler: true,
-
-  // Experimental features for Next.js 16.1
-  experimental: {
-    // Better tree-shaking for large icon/utility libraries
-    optimizePackageImports: ["lucide-react", "date-fns", "recharts"],
+  poweredByHeader: false,
+  transpilePackages: ["@repo/ui"],
+  turbopack: {
+    // The folder with the lockfile, so that packages/ is found too
+    root: path.join(import.meta.dirname, "../.."),
+    rules: {
+      "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
+    },
   },
-
-  // Image optimization for external images (GitHub avatars)
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "avatars.githubusercontent.com" },
-      { protocol: "https", hostname: "picsum.photos" },
-    ],
-    formats: ["image/avif", "image/webp"],
-  },
-
-  // Enable compression
-  compress: true,
-
-  // Strict mode for better development practices
-  reactStrictMode: true,
-
-  // Security headers
   async headers() {
     return [
       {
         source: "/(.*)",
         headers: [
-          {
-            key: "X-DNS-Prefetch-Control",
-            value: "on",
-          },
-          {
-            key: "X-Frame-Options",
-            value: "SAMEORIGIN",
-          },
-          {
-            key: "X-Content-Type-Options",
-            value: "nosniff",
-          },
-          {
-            key: "Referrer-Policy",
-            value: "origin-when-cross-origin",
-          },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "origin-when-cross-origin" },
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",

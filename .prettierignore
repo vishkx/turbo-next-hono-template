@@ -1,0 +1,7 @@
+.next
+.turbo
+dist
+bun.lock
+next-env.d.ts
+AGENTS.md
+LICENSE

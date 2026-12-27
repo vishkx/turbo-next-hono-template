@@ -1,0 +1,41 @@
+{
+  "name": "create-turbo-next-hono-template",
+  "version": "0.0.0",
+  "description": "Create a Turborepo with a Next.js 16 app, a Hono API on Bun, shadcn/ui, Tailwind CSS 4 and shared TypeScript types",
+  "type": "module",
+  "bin": {
+    "create-turbo-next-hono-template": "cli.js"
+  },
+  "files": [
+    "cli.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "turborepo",
+    "monorepo",
+    "nextjs",
+    "nextjs16",
+    "hono",
+    "bun",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "shadcn-ui",
+    "fullstack",
+    "starter-template",
+    "template"
+  ],
+  "author": "vishkx (https://github.com/vishkx)",
+  "license": "MIT",
+  "homepage": "https://github.com/vishkx/turbo-next-hono-template#readme",
+  "bugs": {
+    "url": "https://github.com/vishkx/turbo-next-hono-template/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vishkx/turbo-next-hono-template.git",
+    "directory": "cli"
+  }
+}

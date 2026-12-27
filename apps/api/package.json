@@ -1,18 +1,25 @@
 {
   "name": "api",
-  "version": "0.1.0",
+  "version": "0.0.0",
+  "private": true,
   "type": "module",
+  "exports": "./src/index.ts",
   "scripts": {
-    "dev": "bun run --hot src/index.ts",
-    "build": "bun build src/index.ts --outdir ./dist --target bun",
-    "lint": "echo 'No linting configured for api'",
-    "check-types": "tsc --noEmit"
+    "dev": "bun --hot src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "start": "bun dist/index.js",
+    "test": "bun test",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc"
   },
   "dependencies": {
-    "hono": "^4.11.3"
+    "hono": "^5.0.6"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "typescript": "^5.9.2"
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/bun": "^1.5.0",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.3"
   }
 }
